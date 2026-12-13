@@ -144,9 +144,9 @@ function Beranda({ setActivePage }) {
           <span className="visually-hidden">Next</span>
         </button>
       </div>
-      <br />
+
       {/* 2. Selamat Datang di Nutrient */}
-      <div className="container">
+      <div className="container mt-5">
         <div className="row align-items-center g-4">
           <div className="col-lg-6">
             <span className="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2 mb-3">
