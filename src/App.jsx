@@ -1,14 +1,25 @@
+import { useState, useEffect } from "react";
 import Navbar from "./components/navbar.jsx";
 import Footer from "./components/footer.jsx";
 import Beranda from "./Beranda.jsx";
 import MitosAtauFakta from "./mitos-atau-fakta.jsx";
 import PanduanDanMenu from "./panduan-dan-menu.jsx";
 import Penyakit from "./penyakit.jsx";
-
 import KonsepGizi from "./konsep-gizi.jsx";
-import { useState } from "react";
+
 function App() {
   const [activePage, setActivePage] = useState("home");
+
+  useEffect(() => {
+    if (window.AOS) {
+      window.AOS.init({
+        once: true,
+        duration: 800,
+        offset: 50,
+      });
+      window.AOS.refreshHard();
+    }
+  }, [activePage]);
 
   return (
     <>
@@ -21,6 +32,7 @@ function App() {
         {activePage === "konsep-gizi" && <KonsepGizi />}
         {activePage === "penyakit" && <Penyakit />}
       </main>
+
       <Footer setActivePage={setActivePage} />
     </>
   );
