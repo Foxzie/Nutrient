@@ -1,10 +1,17 @@
+import { useEffect } from "react";
 import slide1 from "./assets/slide1.jpg";
 import slide2 from "./assets/slide2.jpg";
 import slide3 from "./assets/slide3.jpg";
 import slide4 from "./assets/slide4.jpg";
 
 function Beranda({ setActivePage }) {
-  // Fungsi bantu agar tombol tetap aman walau setActivePage belum dikirim dari App.jsx
+  useEffect(() => {
+    // Memastikan AOS mengenali elemen baru saat berpindah halaman di React
+    if (window.AOS) {
+      window.AOS.refresh();
+    }
+  }, []);
+
   const pindahHalaman = (halaman) => {
     if (setActivePage) {
       setActivePage(halaman);
@@ -17,7 +24,7 @@ function Beranda({ setActivePage }) {
       {/* 1. Carousel Hero Section */}
       <div
         id="carouselExampleInterval"
-        className="carousel slide"
+        className="carousel slide mt-3"
         data-bs-ride="carousel"
       >
         <div className="carousel-indicators">
@@ -148,7 +155,11 @@ function Beranda({ setActivePage }) {
       {/* 2. Selamat Datang di Nutrient */}
       <div className="container mt-5">
         <div className="row align-items-center g-4">
-          <div className="col-lg-6">
+          <div
+            className="col-lg-6"
+            data-aos="fade-right"
+            data-aos-duration="900"
+          >
             <span className="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2 mb-3">
               Edukasi Kesehatan & Nutrisi
             </span>
@@ -168,7 +179,6 @@ function Beranda({ setActivePage }) {
                 type="button"
                 onClick={() => pindahHalaman("konsep-gizi")}
                 className="btn btn-primary rounded-pill px-4"
-                href="konsep-gizi.jsx"
               >
                 Mulai Belajar Gizi
               </button>
@@ -181,7 +191,12 @@ function Beranda({ setActivePage }) {
               </button>
             </div>
           </div>
-          <div className="col-lg-6">
+          <div
+            className="col-lg-6"
+            data-aos="fade-left"
+            data-aos-duration="900"
+            data-aos-delay="150"
+          >
             <div className="card border-0 shadow-sm rounded-4 overflow-hidden">
               <div className="ratio ratio-16x9">
                 <img
@@ -196,7 +211,11 @@ function Beranda({ setActivePage }) {
       </div>
 
       {/* 3. Apa itu Konsep Gizi */}
-      <div className="container mt-5">
+      <div
+        className="container mt-5"
+        data-aos="zoom-in-up"
+        data-aos-duration="800"
+      >
         <div className="card border-0 bg-primary bg-gradient text-white rounded-4 shadow-sm p-4 p-md-5 text-center">
           <div className="row justify-content-center">
             <div className="col-lg-9">
@@ -215,7 +234,11 @@ function Beranda({ setActivePage }) {
 
       {/* 4. Ringkasan Materi & Fitur Aplikasi (Rangkuman Halaman Lain) */}
       <div className="container mt-5">
-        <div className="text-center mb-4">
+        <div
+          className="text-center mb-4"
+          data-aos="fade-up"
+          data-aos-duration="800"
+        >
           <span className="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 mb-2">
             Ringkasan Materi
           </span>
@@ -228,7 +251,12 @@ function Beranda({ setActivePage }) {
 
         <div className="row g-4">
           {/* Ringkasan 1: Konsep Gizi */}
-          <div className="col-md-6 col-lg-3">
+          <div
+            className="col-md-6 col-lg-3"
+            data-aos="fade-up"
+            data-aos-duration="800"
+            data-aos-delay="0"
+          >
             <div className="card h-100 border-0 shadow-sm rounded-4 p-3 d-flex flex-column justify-content-between">
               <div className="card-body">
                 <span className="badge bg-primary mb-3">01. Konsep Gizi</span>
@@ -251,7 +279,12 @@ function Beranda({ setActivePage }) {
           </div>
 
           {/* Ringkasan 2: Panduan dan Menu */}
-          <div className="col-md-6 col-lg-3">
+          <div
+            className="col-md-6 col-lg-3"
+            data-aos="fade-up"
+            data-aos-duration="800"
+            data-aos-delay="150"
+          >
             <div className="card h-100 border-0 shadow-sm rounded-4 p-3 d-flex flex-column justify-content-between">
               <div className="card-body">
                 <span className="badge bg-success mb-3">
@@ -276,7 +309,12 @@ function Beranda({ setActivePage }) {
           </div>
 
           {/* Ringkasan 3: Mitos atau Fakta */}
-          <div className="col-md-6 col-lg-3">
+          <div
+            className="col-md-6 col-lg-3"
+            data-aos="fade-up"
+            data-aos-duration="800"
+            data-aos-delay="300"
+          >
             <div className="card h-100 border-0 shadow-sm rounded-4 p-3 d-flex flex-column justify-content-between">
               <div className="card-body">
                 <span className="badge bg-warning text-dark mb-3">
@@ -302,7 +340,12 @@ function Beranda({ setActivePage }) {
           </div>
 
           {/* Ringkasan 4: Penyakit Terkait Gizi */}
-          <div className="col-md-6 col-lg-3">
+          <div
+            className="col-md-6 col-lg-3"
+            data-aos="fade-up"
+            data-aos-duration="800"
+            data-aos-delay="450"
+          >
             <div className="card h-100 border-0 shadow-sm rounded-4 p-3 d-flex flex-column justify-content-between">
               <div className="card-body">
                 <span className="badge bg-danger mb-3">
