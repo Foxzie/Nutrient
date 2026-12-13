@@ -22,7 +22,7 @@ function App() {
       kategori: "kekurangan",
       labelKategori: "Kekurangan Gizi",
       badgeColor: "bg-warning text-dark",
-      borderColor: "border-warning",
+      borderColor: "border-primary",
       deskripsi:
         "Kondisi ketika tubuh kekurangan sel darah merah sehat akibat rendahnya kadar zat besi untuk membentuk hemoglobin.",
       penyebab:
