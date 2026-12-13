@@ -1,4 +1,4 @@
-function Penyakit() {
+function App() {
   return (
     <div className="container">
       <div className="text-center mt-5">
@@ -12,4 +12,4 @@ function Penyakit() {
   );
 }
 
-export default Penyakit;
+export default App;
