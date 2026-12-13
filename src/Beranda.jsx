@@ -49,11 +49,7 @@ function Beranda({ setActivePage }) {
           ></button>
         </div>
 
-        <div
-          className="carousel-inner"
-          data-aos="fade-up"
-          data-aos-repeat="true"
-        >
+        <div className="carousel-inner">
           <div className="carousel-item active" data-bs-interval="5000">
             <div className="ratio ratio-16x9">
               <img
