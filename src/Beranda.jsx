@@ -144,7 +144,7 @@ function Beranda({ setActivePage }) {
           <span className="visually-hidden">Next</span>
         </button>
       </div>
-
+      <br />
       {/* 2. Selamat Datang di Nutrient */}
       <div className="container">
         <div className="row align-items-center g-4">
